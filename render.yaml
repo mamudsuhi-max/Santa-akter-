@@ -1,10 +1,31 @@
 services:
   - type: web
-    name: express-hello-world
+    name: santa-akter-qr-server
     runtime: node
-    plan: free
-    buildCommand: yarn install --frozen-lockfile
-    startCommand: node app.js
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: santa-akter-auth
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
+      - key: AUTH_BASE_DIR
+        value: /var/data/auth_sessions
+      - key: PROFILE_NAME
+        value: Santa Akter
+      - key: PROFILE_SUBTITLE
+        value: WhatsApp Account
+      - key: PORT
+        value: 10000
+      - key: BASE_URL
+        sync: false
+      - key: ADMIN_SECRET_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

@@ -1,16 +1,22 @@
 {
-  "name": "express-hello-world",
+  "name": "santa-akter-qr-server",
   "version": "1.0.0",
-  "description": "Express Hello World on Render",
-  "main": "app.js",
-  "repository": "https://github.com/render-examples/express-hello-world",
-  "author": "Render Developers",
-  "license": "MIT",
-  "private": false,
+  "private": true,
+  "type": "module",
   "scripts": {
-    "start": "node app.js"
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
-    "express": "^5.0.0"
+    "@supabase/supabase-js": "^2.49.0",
+    "@whiskeysockets/baileys": "^6.7.18",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4"
   }
 }
