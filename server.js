@@ -20,6 +20,12 @@ app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "16kb" }));
 app.use(express.static("public", { dotfiles: "deny", index: false }));
 
+// QR/session status and bearer-link responses must never be cached.
+app.use("/api", (_req, res, next) => {
+  res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  next();
+});
+
 const PORT = Number(process.env.PORT || 3000);
 const BASE_URL = (process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\/+$/, "");
 const ADMIN_SECRET_KEY = process.env.ADMIN_SECRET_KEY;

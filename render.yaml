@@ -19,8 +19,6 @@ services:
         value: Santa Akter
       - key: PROFILE_SUBTITLE
         value: WhatsApp Account
-      - key: PORT
-        value: 10000
       - key: BASE_URL
         sync: false
       - key: ADMIN_SECRET_KEY

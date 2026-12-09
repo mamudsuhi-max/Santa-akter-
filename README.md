@@ -37,9 +37,9 @@ Create a **Web Service** from the GitHub repository. You can use the settings in
 - Start command: `npm start`
 - Health check path: `/health`
 
-The Blueprint requests a paid Starter service and a 1 GB persistent disk mounted at `/var/data`. Baileys credentials are stored in `/var/data/auth_sessions`. Do not use an ephemeral filesystem for linked-device credentials.
+The Blueprint requests a paid Starter service and a 1 GB persistent disk mounted at `/var/data`. Baileys credentials are stored in `/var/data/auth_sessions`. Do not use an ephemeral filesystem for linked-device credentials. Render supplies `PORT` automatically; do not add a fixed `PORT` value.
 
-Set these environment variables in Render:
+Set these environment variables in Render (the Blueprint marks secrets/URL values as needing manual entry):
 - `BASE_URL`: your actual Render URL, e.g. `https://santa-akter-qr-server.onrender.com`
 - `ADMIN_SECRET_KEY`: a random secret of at least 32 characters
 - `SUPABASE_URL`: your Supabase project URL
